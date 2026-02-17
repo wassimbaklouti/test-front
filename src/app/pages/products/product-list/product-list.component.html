@@ -1,0 +1,49 @@
+<h3>Products</h3>
+
+<button type="button" routerLink="/product/new">New Product</button>
+<button type="button" (click)="loadProducts()" [disabled]="loading">Refresh</button>
+
+<p *ngIf="loading">Loading products...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<p *ngIf="!loading && !errorMessage && products.length === 0">No products found.</p>
+
+<table *ngIf="!loading && products.length > 0" border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Image</th>
+      <th>Quantity</th>
+      <th>Price</th>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let product of products">
+      <td>{{ product.id }}</td>
+      <td>{{ product.name }}</td>
+      <td>
+        <ng-container *ngIf="product.imageUrl?.trim(); else noProductImage">
+          <img [src]="product.imageUrl" [alt]="product.name" width="64" height="64" style="object-fit: cover;" />
+        </ng-container>
+        <ng-template #noProductImage>N/A</ng-template>
+      </td>
+      <td>{{ product.quantity }}</td>
+      <td>{{ product.price }}</td>
+      <td>{{ categoryName(product) }}</td>
+      <td>
+        <a [routerLink]="['/product', product.id]">View</a>
+        <a [routerLink]="['/product/edit', product.id]">Edit</a>
+        <button
+          type="button"
+          (click)="deleteProduct(product.id)"
+          [disabled]="deletingId === product.id"
+        >
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

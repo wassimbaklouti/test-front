@@ -1,0 +1,43 @@
+<h3>Categories</h3>
+
+<button type="button" routerLink="/category/new">New Category</button>
+<button type="button" (click)="loadCategories()" [disabled]="loading">Refresh</button>
+
+<p *ngIf="loading">Loading categories...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<p *ngIf="!loading && !errorMessage && categories.length === 0">No categories found.</p>
+
+<table *ngIf="!loading && categories.length > 0" border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Image</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let category of categories">
+      <td>{{ category.id }}</td>
+      <td>{{ category.name }}</td>
+      <td>
+        <ng-container *ngIf="category.imageUrl?.trim(); else noCategoryImage">
+          <img [src]="category.imageUrl" [alt]="category.name" width="64" height="64" style="object-fit: cover;" />
+        </ng-container>
+        <ng-template #noCategoryImage>N/A</ng-template>
+      </td>
+      <td>
+        <a [routerLink]="['/category', category.id]">View</a>
+        <a [routerLink]="['/category/edit', category.id]">Edit</a>
+        <button
+          type="button"
+          (click)="deleteCategory(category.id)"
+          [disabled]="deletingId === category.id"
+        >
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

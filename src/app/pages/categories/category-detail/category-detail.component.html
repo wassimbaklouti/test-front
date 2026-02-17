@@ -1,0 +1,21 @@
+<h3>Category Details</h3>
+
+<p *ngIf="loading">Loading category...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div *ngIf="!loading && category">
+  <p><strong>ID:</strong> {{ category.id }}</p>
+  <p><strong>Name:</strong> {{ category.name }}</p>
+  <p>
+    <strong>Image:</strong>
+    <ng-container *ngIf="category.imageUrl?.trim(); else noCategoryImage">
+      <img [src]="category.imageUrl" [alt]="category.name" width="220" height="220" style="object-fit: cover;" />
+    </ng-container>
+    <ng-template #noCategoryImage>N/A</ng-template>
+  </p>
+
+  <a [routerLink]="['/category/edit', category.id]">Edit</a>
+  <button type="button" (click)="deleteCategory()" [disabled]="deleting">Delete</button>
+</div>
+
+<a routerLink="/categories">Back to categories</a>

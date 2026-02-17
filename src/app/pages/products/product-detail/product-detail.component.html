@@ -1,0 +1,24 @@
+<h3>Product Details</h3>
+
+<p *ngIf="loading">Loading product...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div *ngIf="!loading && product">
+  <p><strong>ID:</strong> {{ product.id }}</p>
+  <p><strong>Name:</strong> {{ product.name }}</p>
+  <p>
+    <strong>Image:</strong>
+    <ng-container *ngIf="product.imageUrl?.trim(); else noProductImage">
+      <img [src]="product.imageUrl" [alt]="product.name" width="220" height="220" style="object-fit: cover;" />
+    </ng-container>
+    <ng-template #noProductImage>N/A</ng-template>
+  </p>
+  <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+  <p><strong>Price:</strong> {{ product.price }}</p>
+  <p><strong>Category:</strong> {{ categoryName() }}</p>
+
+  <a [routerLink]="['/product/edit', product.id]">Edit</a>
+  <button type="button" (click)="deleteProduct()" [disabled]="deleting">Delete</button>
+</div>
+
+<a routerLink="/products">Back to products</a>

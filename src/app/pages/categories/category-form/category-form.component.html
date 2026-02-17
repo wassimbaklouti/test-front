@@ -1,0 +1,22 @@
+<h3>{{ isEditMode ? 'Edit Category' : 'New Category' }}</h3>
+
+<p *ngIf="loading">Loading category...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label for="name">Name</label>
+    <input id="name" type="text" formControlName="name" />
+    <p *ngIf="form.controls.name.touched && form.controls.name.invalid">Name is required.</p>
+  </div>
+
+  <div>
+    <label for="file">Image (optional)</label>
+    <input id="file" type="file" (change)="onFileSelected($event)" />
+  </div>
+
+  <button type="submit" [disabled]="saving || loading">
+    {{ isEditMode ? 'Update Category' : 'Create Category' }}
+  </button>
+  <a routerLink="/categories">Cancel</a>
+</form>

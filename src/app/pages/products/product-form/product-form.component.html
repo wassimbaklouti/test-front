@@ -1,0 +1,50 @@
+<h3>{{ isEditMode ? 'Edit Product' : 'New Product' }}</h3>
+
+<p *ngIf="loading">Loading product...</p>
+<p *ngIf="loadingCategories">Loading categories...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label for="name">Name</label>
+    <input id="name" type="text" formControlName="name" />
+    <p *ngIf="form.controls.name.touched && form.controls.name.invalid">Name is required.</p>
+  </div>
+
+  <div>
+    <label for="quantity">Quantity</label>
+    <input id="quantity" type="text" formControlName="quantity" />
+    <p *ngIf="form.controls.quantity.touched && form.controls.quantity.invalid">
+      Quantity is required.
+    </p>
+  </div>
+
+  <div>
+    <label for="price">Price</label>
+    <input id="price" type="number" formControlName="price" />
+    <p *ngIf="form.controls.price.touched && form.controls.price.invalid">
+      Price must be zero or greater.
+    </p>
+  </div>
+
+  <div>
+    <label for="categoryId">Category</label>
+    <select id="categoryId" formControlName="categoryId">
+      <option [ngValue]="null">Select category</option>
+      <option *ngFor="let category of categories" [ngValue]="category.id">{{ category.name }}</option>
+    </select>
+    <p *ngIf="form.controls.categoryId.touched && form.controls.categoryId.invalid">
+      Category is required.
+    </p>
+  </div>
+
+  <div>
+    <label for="file">Image (optional)</label>
+    <input id="file" type="file" (change)="onFileSelected($event)" />
+  </div>
+
+  <button type="submit" [disabled]="saving || loading || loadingCategories">
+    {{ isEditMode ? 'Update Product' : 'Create Product' }}
+  </button>
+  <a routerLink="/products">Cancel</a>
+</form>
